@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sewa_mobil/signin_page.dart';
+import 'package:sewa_mobil/signup_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -32,10 +33,10 @@ class MyApp extends StatelessWidget {
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
         colorScheme: .fromSeed(
-          seedColor: const Color.fromARGB(255, 202, 202, 203),
+          seedColor: const Color.fromARGB(255, 238, 238, 238),
         ),
       ),
-      home: SignInPage(),
+      home: SignUpPage(),
     );
   }
 }

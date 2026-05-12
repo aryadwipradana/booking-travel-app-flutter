@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:sewa_mobil/signup_page.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -17,7 +19,7 @@ class _SignInPageState extends State<SignInPage> {
         child: Container(
           color: Color.fromRGBO(249, 242, 239, 1),
           child: ListView(
-            padding: EdgeInsets.symmetric(horizontal: 12),
+            padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
             children: [
               SizedBox(height: 52.5),
               Image.asset(
@@ -33,68 +35,82 @@ class _SignInPageState extends State<SignInPage> {
                 ),
                 margin: EdgeInsets.symmetric(horizontal: 16),
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(height: 24),
                       Center(
                         child: Text(
                           "Sign In",
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w600,
+                          style: GoogleFonts.poppins(
+                            textStyle: TextStyle(
+                              color: Colors.black,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),
                       Center(
                         child: Text(
                           "Welcome Back! Enter your valid data",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: Colors.black54,
+                          style: GoogleFonts.poppins(
+                            textStyle: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.black54,
+                            ),
                           ),
                         ),
                       ),
+                      SizedBox(height: 32),
+
                       Text(
                         "Email",
                         textDirection: TextDirection.ltr,
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                        style: GoogleFonts.poppins(
+                          textStyle: TextStyle(
+                            color: Colors.black,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
+                      SizedBox(height: 4),
+
                       TextField(
                         decoration: InputDecoration(
                           hintText: 'Your email address',
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          prefixIcon: Icon(Icons.email),
+                          prefixIcon: Icon(Icons.email, size: 16),
                           fillColor: Colors.black45,
+                          hoverColor: Colors.amber,
                         ),
                       ),
                       SizedBox(height: 16),
                       Text(
                         "Password",
                         textDirection: TextDirection.ltr,
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                        style: GoogleFonts.poppins(
+                          textStyle: TextStyle(
+                            color: Colors.black,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
+                      SizedBox(height: 4),
                       TextField(
+                        obscureText: true,
                         decoration: InputDecoration(
                           hintText: 'Enter your valid password',
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          prefixIcon: Icon(Icons.email),
+                          prefixIcon: Icon(Icons.lock, size: 16),
                           fillColor: Colors.black45,
                         ),
                       ),
@@ -103,17 +119,55 @@ class _SignInPageState extends State<SignInPage> {
                         onPressed: () {},
                         child: Text(
                           "Sign In",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                          style: GoogleFonts.poppins(
+                            textStyle: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Color.fromRGBO(23, 0, 196, 1),
+                          backgroundColor: Color.fromRGBO(77, 115, 255, 1),
                           minimumSize: Size(double.infinity, 55),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
+                        ),
+                      ),
+                      SizedBox(height: 32),
+                      Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Dont have account?",
+                              style: GoogleFonts.poppins(
+                                textStyle: TextStyle(
+                                  color: Colors.black54,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => SignUpPage(),
+                                  ),
+                                );
+                              },
+                              child: Text(
+                                "Sign Up",
+                                style: GoogleFonts.poppins(
+                                  textStyle: TextStyle(
+                                    color: Color.fromRGBO(77, 115, 255, 1),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
