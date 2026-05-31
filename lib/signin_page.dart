@@ -21,7 +21,7 @@ class _SignInPageState extends State<SignInPage> {
           child: ListView(
             padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
             children: [
-              SizedBox(height: 52.5),
+              // SizedBox(height: 52.5),
               Image.asset(
                 'assets/img/login.png',
                 height: 300,
@@ -55,6 +55,7 @@ class _SignInPageState extends State<SignInPage> {
                       Center(
                         child: Text(
                           "Welcome Back! Enter your valid data",
+                          textAlign: TextAlign.center,
                           style: GoogleFonts.poppins(
                             textStyle: TextStyle(
                               fontSize: 14,
