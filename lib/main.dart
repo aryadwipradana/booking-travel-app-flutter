@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sewa_mobil/signin_page.dart';
 import 'package:sewa_mobil/signup_page.dart';
 import 'package:sewa_mobil/welcome.dart';
+import 'package:sewa_mobil/welcome/welcome_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -37,7 +38,7 @@ class MyApp extends StatelessWidget {
           seedColor: const Color.fromARGB(255, 238, 238, 238),
         ),
       ),
-      home: Welcome(),
+      home: SignInPage(),
     );
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:sewa_mobil/detail_page.dart';
+import 'core/theme/app_colors.dart';
 
 class Welcome extends StatefulWidget {
   const Welcome({super.key});
@@ -61,6 +63,34 @@ class _WelcomeState extends State<Welcome> {
     },
   ];
 
+  // ── DATA: More to Explore ──
+  final List<Map<String, dynamic>> _exploreTrips = [
+    {
+      'title': 'Fortress Osaka\nCastle Park',
+      'location': 'Osaka, Japan',
+      'price': 'Rp. 25.000.000',
+      'duration': '10days',
+      'rating': '4.8',
+      'image': 'https://picsum.photos/seed/osaka/600/300',
+    },
+    {
+      'title': 'Santroni Island\nAegean Sea',
+      'location': 'South Aegean, Greece',
+      'price': 'Rp. 20.000.000',
+      'duration': '8days',
+      'rating': '4.8',
+      'image': 'https://picsum.photos/seed/santorini/600/300',
+    },
+    {
+      'title': 'Temple of\nAthena Nike',
+      'location': 'Acropolis, Greece',
+      'price': 'Rp. 30.000.000',
+      'duration': '8days',
+      'rating': '4.8',
+      'image': 'https://picsum.photos/seed/athens/600/300',
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -73,18 +103,18 @@ class _WelcomeState extends State<Welcome> {
         backgroundColor: const Color(0xFFF5F0EB),
         body: Stack(
           children: [
-            // ── KONTEN UTAMA ──
             CustomScrollView(
               slivers: [
-                // Padding bawah agar konten tidak tertutup bottom bar
                 SliverPadding(
-                  padding: const EdgeInsets.only(bottom: 100),
+                  padding: const EdgeInsets.only(bottom: 110),
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
                       _buildHeader(),
                       _buildHeroTitle(),
                       _buildCategories(),
                       _buildRecommendationSection(),
+                      _buildDiscoverBanner(),
+                      _buildMoreToExplore(),
                     ]),
                   ),
                 ),
@@ -196,15 +226,9 @@ class _WelcomeState extends State<Welcome> {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.06),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.textBlue, width: 1.5),
                 ),
                 child: Row(
                   children: [
@@ -217,6 +241,7 @@ class _WelcomeState extends State<Welcome> {
                     Text(
                       _categories[index]['label'] as String,
                       style: const TextStyle(
+                        color: AppColors.textBlue,
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
@@ -252,13 +277,22 @@ class _WelcomeState extends State<Welcome> {
             ],
           ),
         ),
+        // ── REKOMENDASI ──
         SizedBox(
           height: 220,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: _trips.length,
-            itemBuilder: (context, index) => _buildTripCard(_trips[index]),
+            itemBuilder: (context, index) => GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const DetailPage()),
+                );
+              },
+              child: _buildTripCard(_trips[index]),
+            ),
           ),
         ),
       ],
@@ -285,7 +319,6 @@ class _WelcomeState extends State<Welcome> {
           fit: StackFit.expand,
           children: [
             Image.network(trip['image'] as String, fit: BoxFit.cover),
-            // Gradient overlay
             Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -295,7 +328,6 @@ class _WelcomeState extends State<Welcome> {
                 ),
               ),
             ),
-            // Info teks
             Positioned(
               bottom: 12,
               left: 12,
@@ -335,7 +367,6 @@ class _WelcomeState extends State<Welcome> {
                 ],
               ),
             ),
-            // Rating badge
             Positioned(
               top: 10,
               right: 10,
@@ -370,27 +401,279 @@ class _WelcomeState extends State<Welcome> {
     );
   }
 
+  // ── DISCOVER BANNER ──
+  Widget _buildDiscoverBanner() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+      child: Container(
+        height: 130,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: const Color(0xFF1E2235),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.15),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            children: [
+              // Background image (random placeholder)
+              Positioned.fill(
+                child: Image.network(
+                  'https://picsum.photos/seed/japan-banner/600/260',
+                  fit: BoxFit.cover,
+                  color: const Color(0xFF1E2235).withOpacity(0.55),
+                  colorBlendMode: BlendMode.darken,
+                ),
+              ),
+
+              // Decorative red sun circle
+              Positioned(
+                right: -10,
+                top: -20,
+                child: Container(
+                  width: 120,
+                  height: 120,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color(0xFFE63946),
+                  ),
+                ),
+              ),
+
+              // Decorative wave / swoosh shape
+              Positioned(
+                right: 20,
+                bottom: -10,
+                child: Opacity(
+                  opacity: 0.35,
+                  child: Icon(
+                    Icons.waves_rounded,
+                    size: 80,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+
+              // Text & button
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      'Discover the\nBeauty of Japan',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                        height: 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    GestureDetector(
+                      onTap: () {},
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF4A90D9),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Text(
+                          'Discover',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ── MORE TO EXPLORE ──
+  Widget _buildMoreToExplore() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 14),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'More to Explore',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                'See all',
+                style: TextStyle(fontSize: 13, color: Colors.orange.shade400),
+              ),
+            ],
+          ),
+        ),
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          itemCount: _exploreTrips.length,
+          itemBuilder: (context, index) =>
+              _buildExploreCard(_exploreTrips[index]),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExploreCard(Map<String, dynamic> trip) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.07),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // ── Image ──
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            child: SizedBox(
+              height: 160,
+              width: double.infinity,
+              child: Image.network(trip['image'] as String, fit: BoxFit.cover),
+            ),
+          ),
+
+          // ── Info ──
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Title + Price
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      trip['title'] as String,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        height: 1.4,
+                      ),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          trip['price'] as String,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF4A90D9),
+                          ),
+                        ),
+                        Text(
+                          '/${trip['duration']}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+
+                // Location + Rating
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.location_on_outlined,
+                          size: 13,
+                          color: Colors.grey,
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          trip['location'] as String,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          size: 14,
+                          color: Colors.amber,
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          trip['rating'] as String,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ── FLOATING BOTTOM NAV ──
   Widget _buildFloatingBottomNav() {
     return Container(
-      padding: EdgeInsets.fromLTRB(
-        8,
-        12,
-        8,
-        28,
-      ), // 28 = ruang untuk home indicator iPhone, sesuaikan jika Android
+      padding: const EdgeInsets.fromLTRB(8, 12, 8, 28),
       decoration: BoxDecoration(
-        color: Color(0xFF1A1A2E),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(28), // border radius atas kiri
-          topRight: Radius.circular(28), // border radius atas kanan
-          // bottomLeft & bottomRight dibiarkan 0 (kotak/nempel)
+        color: const Color.fromARGB(255, 255, 255, 255),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(28),
+          topRight: Radius.circular(28),
         ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.25),
             blurRadius: 20,
-            offset: Offset(0, -4), // shadow ke atas
+            offset: const Offset(0, -4),
           ),
         ],
       ),
@@ -401,9 +684,9 @@ class _WelcomeState extends State<Welcome> {
           return GestureDetector(
             onTap: () => setState(() => _selectedIndex = index),
             child: AnimatedContainer(
-              duration: Duration(milliseconds: 250),
+              duration: const Duration(milliseconds: 250),
               curve: Curves.easeInOut,
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: isActive
                     ? Colors.white.withOpacity(0.15)
@@ -416,14 +699,16 @@ class _WelcomeState extends State<Welcome> {
                   Icon(
                     _navItems[index]['icon'] as IconData,
                     size: 22,
-                    color: isActive ? Colors.white : Colors.white38,
+                    color: isActive
+                        ? AppColors.primeBlue
+                        : AppColors.primeBlue.withOpacity(0.4),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
                     _navItems[index]['label'] as String,
                     style: TextStyle(
                       fontSize: 10,
-                      color: isActive ? Colors.white : Colors.white38,
+                      color: isActive ? Colors.black : Colors.black54,
                       fontWeight: isActive
                           ? FontWeight.w600
                           : FontWeight.normal,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sewa_mobil/signup_page.dart';
+import 'package:sewa_mobil/welcome.dart';
+import 'package:sewa_mobil/welcome/welcome_page.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -117,7 +119,12 @@ class _SignInPageState extends State<SignInPage> {
                       ),
                       SizedBox(height: 16),
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Welcome()),
+                          );
+                        },
                         child: Text(
                           "Sign In",
                           style: GoogleFonts.poppins(
